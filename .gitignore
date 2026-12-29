@@ -112,3 +112,24 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Paczki audio, ktorych nie udostepniamy w publicznym repo.
+# Pliki .meta zostaja w gicie, zeby zachowac GUID-y i podpiecia w projekcie.
+/Assets/_Project/Audio/400 Sounds Pack/**
+!/Assets/_Project/Audio/400 Sounds Pack/**/
+!/Assets/_Project/Audio/400 Sounds Pack/**/*.meta
+/Assets/_Project/Audio/Free Fantasy SFX Pack By TomMusic/**
+!/Assets/_Project/Audio/Free Fantasy SFX Pack By TomMusic/**/
+!/Assets/_Project/Audio/Free Fantasy SFX Pack By TomMusic/**/*.meta
+/Assets/_Project/Audio/Minifantasy - Dungeon Audio Pack/**
+!/Assets/_Project/Audio/Minifantasy - Dungeon Audio Pack/**/
+!/Assets/_Project/Audio/Minifantasy - Dungeon Audio Pack/**/*.meta
+/Assets/_Project/Audio/Moonlith OST/**
+!/Assets/_Project/Audio/Moonlith OST/**/
+!/Assets/_Project/Audio/Moonlith OST/**/*.meta
+/Assets/_Project/Audio/Purgatory Extreme Metal Music Pack/**
+!/Assets/_Project/Audio/Purgatory Extreme Metal Music Pack/**/
+!/Assets/_Project/Audio/Purgatory Extreme Metal Music Pack/**/*.meta
+/Assets/_Project/Audio/SFX/**
+!/Assets/_Project/Audio/SFX/**/
+!/Assets/_Project/Audio/SFX/**/*.meta

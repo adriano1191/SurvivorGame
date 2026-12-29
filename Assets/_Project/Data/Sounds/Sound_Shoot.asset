@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb61c74e1604d4448b8ab8b0aa7f5a47, type: 3}
+  m_Name: Sound_Shoot
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: bff404db039e86c4b84f389eeff14dd3, type: 3}
+  volume: 0.35
+  pitchMin: 0.9
+  pitchMax: 1.1
+  minInterval: 0.05
+  maxInstances: 4

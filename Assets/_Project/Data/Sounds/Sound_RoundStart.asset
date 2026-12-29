@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb61c74e1604d4448b8ab8b0aa7f5a47, type: 3}
+  m_Name: Sound_RoundStart
+  m_EditorClassIdentifier: Assembly-CSharp::SoundData
+  clips:
+  - {fileID: 8300000, guid: 355b50725d86ed448b50c6bad661bd2b, type: 3}
+  - {fileID: 8300000, guid: b28ecc679fece6f42a91c7ff227bdca0, type: 3}
+  - {fileID: 8300000, guid: 53ef7e1489a357e41bfd6e519fa0d204, type: 3}
+  - {fileID: 8300000, guid: 0d7da4f8f40f5094c82e87fa229cf5fc, type: 3}
+  - {fileID: 8300000, guid: a721f3a8fdc154f46b124dcf0042f6cc, type: 3}
+  volume: 1
+  pitchMin: 0.95
+  pitchMax: 1.05
+  minInterval: 0.05
+  maxInstances: 4

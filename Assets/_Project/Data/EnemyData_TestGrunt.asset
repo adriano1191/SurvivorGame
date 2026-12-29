@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6bd44ee523d47747b25771fddbd5715, type: 3}
+  m_Name: EnemyData_TestGrunt
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Grunt
+  prefab: {fileID: 7095567255725987688, guid: 47585945638788747a21591faacfea90, type: 3}
+  maxHealth: 20
+  moveSpeed: 5
+  contactDamage: 5
+  goldDropChance: 0.7
+  goldMin: 1
+  goldMax: 3
+  xpReward: 1
+  isElite: 0
+  isBoss: 0

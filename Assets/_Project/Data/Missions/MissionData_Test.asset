@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6405840cad277484fa5b2b3a6deb4834, type: 3}
+  m_Name: MissionData_Test
+  m_EditorClassIdentifier: Assembly-CSharp::MissionData
+  missionName: Nowa misja
+  rounds:
+  - duration: 40
+    firstWaveDelay: 2
+    waveIntervalMin: 3
+    waveIntervalMax: 5
+    enemiesPerWaveMin: 1
+    enemiesPerWaveMax: 3
+    enemiesPerWaveMinIncrementPerWave: 1
+    enemiesPerWaveMaxIncrementPerWave: 1
+    spawnPointsPerWaveMin: 1
+    spawnPointsPerWaveMax: 1
+    healthMultiplier: 1
+    damageMultiplier: 1
+    enemies:
+    - enemy: {fileID: 11400000, guid: 50b229933f2a6c24995a1bf90a82cd30, type: 2}
+      weight: 1
+  - duration: 40
+    firstWaveDelay: 2
+    waveIntervalMin: 3
+    waveIntervalMax: 5
+    enemiesPerWaveMin: 3
+    enemiesPerWaveMax: 5
+    enemiesPerWaveMinIncrementPerWave: 1
+    enemiesPerWaveMaxIncrementPerWave: 1
+    spawnPointsPerWaveMin: 1
+    spawnPointsPerWaveMax: 2
+    healthMultiplier: 1
+    damageMultiplier: 1.2
+    enemies:
+    - enemy: {fileID: 11400000, guid: d6161bb3498f3434b88ac70c0589e825, type: 2}
+      weight: 0.3
+    - enemy: {fileID: 11400000, guid: 50b229933f2a6c24995a1bf90a82cd30, type: 2}
+      weight: 0.7
+  - duration: 40
+    firstWaveDelay: 2
+    waveIntervalMin: 3
+    waveIntervalMax: 4
+    enemiesPerWaveMin: 5
+    enemiesPerWaveMax: 8
+    enemiesPerWaveMinIncrementPerWave: 1
+    enemiesPerWaveMaxIncrementPerWave: 1
+    spawnPointsPerWaveMin: 2
+    spawnPointsPerWaveMax: 2
+    healthMultiplier: 1
+    damageMultiplier: 1.4
+    enemies:
+    - enemy: {fileID: 11400000, guid: d6161bb3498f3434b88ac70c0589e825, type: 2}
+      weight: 0.5
+    - enemy: {fileID: 11400000, guid: 50b229933f2a6c24995a1bf90a82cd30, type: 2}
+      weight: 0.5
