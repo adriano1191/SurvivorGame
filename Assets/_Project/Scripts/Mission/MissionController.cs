@@ -14,6 +14,8 @@ public class MissionController : MonoBehaviour
     [Header("Ustawienia")]
     [SerializeField] private float preparationTime = 2f;
     [SerializeField] private bool refillHealthEachRound = true;
+    [Tooltip("Tempo całej rozgrywki: 1 = normalne, 0.7 = o 30% wolniej.")]
+    [SerializeField, Range(0.1f, 2f)] private float gameSpeed = 0.7f;
 
     [Header("Debug")]
     [SerializeField] private bool logToConsole = false;
@@ -31,7 +33,7 @@ public class MissionController : MonoBehaviour
 
     private void Awake()
     {
-        Time.timeScale = 1f;
+        Time.timeScale = gameSpeed;
     }
 
     private void OnEnable()
@@ -123,14 +125,14 @@ public class MissionController : MonoBehaviour
     {
         if (!CanContinue) return;
 
-        Time.timeScale = 1f;
+        Time.timeScale = gameSpeed;
         spawner.EndRound();
         StartRound(roundIndex + 1);
     }
 
     public void RestartMission()
     {
-        Time.timeScale = 1f;
+        Time.timeScale = gameSpeed;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 

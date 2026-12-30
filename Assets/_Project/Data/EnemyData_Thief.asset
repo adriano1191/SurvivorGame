@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6bd44ee523d47747b25771fddbd5715, type: 3}
+  m_Name: EnemyData_Thief
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "Z\u0142odziej"
+  prefab: {fileID: 7095567255725987688, guid: d834b05fd69c4d09bc72c7c9fedca6c2, type: 3}
+  maxHealth: 40
+  moveSpeed: 2.8
+  dealsContactDamage: 0
+  contactDamage: 0
+  groupSize: 1
+  lifetime: 12
+  movement:
+    behaviours:
+    - behaviour: {fileID: 11400000, guid: 828b6a81c7a64cff94c8363455ddb990, type: 2}
+      weight: 1
+    - behaviour: {fileID: 11400000, guid: 367d5a8aad824c9e85bea6b7f3b4173b, type: 2}
+      weight: 0.5
+    acceleration: 14
+    turnSpeed: 300
+  goldDropChance: 1
+  goldMin: 4
+  goldMax: 6
+  xpReward: 1
+  isElite: 0
+  isBoss: 0

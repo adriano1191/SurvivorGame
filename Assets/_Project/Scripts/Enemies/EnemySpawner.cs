@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemySpawner : MonoBehaviour
+public class EnemySpawner : MonoBehaviour, IEnemyProjectileLauncher
 {
     [Header("Referencje")]
     [SerializeField] private Transform player;
@@ -20,6 +20,8 @@ public class EnemySpawner : MonoBehaviour
     private readonly Dictionary<EnemyController, ObjectPool<EnemyController>> pools = new();
     private readonly List<EnemyController> activeEnemies = new();
     private Transform poolParent;
+    private readonly Dictionary<EnemyProjectile, ObjectPool<EnemyProjectile>> projectilePools = new();
+    private readonly Dictionary<EnemyProjectile, ObjectPool<EnemyProjectile>> activeProjectiles = new(); // pocisk → jego pula
 
     private RoundData currentRound;
     private float waveTimer;
@@ -72,10 +74,34 @@ public class EnemySpawner : MonoBehaviour
         // Od końca, bo ReleaseEnemy usuwa elementy z tej samej listy.
         for (int i = activeEnemies.Count - 1; i >= 0; i--)
             ReleaseEnemy(activeEnemies[i]);
+
+        foreach (var projectile in new List<EnemyProjectile>(activeProjectiles.Keys))
+            ReleaseProjectile(projectile);
     }
     public void StopSpawning()
     {
         isRunning = false; // nowe fale przestają przychodzić, obecni wrogowie zostają
+    }
+
+    // ---------- Pociski wrogów ----------
+
+    public void Launch(EnemyProjectile prefab, Vector2 position, Vector2 direction, float speed, float damage, float lifetime)
+    {
+        if (!projectilePools.TryGetValue(prefab, out var pool))
+        {
+            pool = new ObjectPool<EnemyProjectile>(prefab, 10, poolParent);
+            projectilePools.Add(prefab, pool);
+        }
+
+        EnemyProjectile projectile = pool.Get(position, Quaternion.identity);
+        activeProjectiles[projectile] = pool;
+        projectile.Launch(direction, speed, damage, lifetime, ReleaseProjectile);
+    }
+
+    private void ReleaseProjectile(EnemyProjectile projectile)
+    {
+        if (!activeProjectiles.Remove(projectile, out var pool)) return;
+        pool.Release(projectile);
     }
 
     // ---------- Fale ----------
@@ -113,14 +139,22 @@ public class EnemySpawner : MonoBehaviour
             if (activeEnemies.Count >= maxAliveEnemies) break;
 
             EnemyData enemyData = PickWeightedEnemy();
-            if (enemyData == null || enemyData.prefab == null) continue;
+            if (enemyData == null) continue;
+            if (enemyData.prefab == null)
+            {
+                Debug.LogWarning($"Pomijam wroga '{enemyData.name}': pole Prefab jest puste.", enemyData);
+                continue;
+            }
 
             // Wrogowie rozdzielani po kolei między punkty, każdy z małym losowym przesunięciem (zwarta grupa).
             Vector2 basePoint = spawnPoints[i % pointCount];
-            Vector2 position = ClampToArena(basePoint + Random.insideUnitCircle * clusterRadius);
-
-            SpawnEnemy(enemyData, position);
-            spawned++;
+            // Rój: jedno losowanie daje całą grupę w tym samym miejscu.
+            for (int g = 0; g < Mathf.Max(1, enemyData.groupSize) && activeEnemies.Count < maxAliveEnemies; g++)
+            {
+                Vector2 position = ClampToArena(basePoint + Random.insideUnitCircle * clusterRadius);
+                SpawnEnemy(enemyData, position);
+                spawned++;
+            }
         }
 
         Debug.Log($"Fala {waveIndex}: +{spawned} wrogów, żywych: {activeEnemies.Count}");
@@ -130,7 +164,8 @@ public class EnemySpawner : MonoBehaviour
     {
         var pool = GetPool(enemyData.prefab);
         EnemyController enemy = pool.Get(position, Quaternion.identity);
-        enemy.Initialize(enemyData, player, currentRound.healthMultiplier, currentRound.damageMultiplier, HandleEnemyDied);
+        enemy.Initialize(enemyData, player, currentRound.healthMultiplier, currentRound.damageMultiplier, HandleEnemyDied,
+                         ReleaseEnemy, new Rect(arenaCenter - arenaSize * 0.5f, arenaSize), this); // ReleaseEnemy przy ucieczce = bez nagrody
         activeEnemies.Add(enemy);
     }
 

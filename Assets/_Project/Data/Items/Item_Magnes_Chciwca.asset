@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item_Magnes_Chciwca
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Magnes chciwca
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 2069bfb1283a2224499ec3c09479a94c, type: 3}
   flavorText: 
   basePrice: 8
   maxStacks: 3

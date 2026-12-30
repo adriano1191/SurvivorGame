@@ -15,9 +15,9 @@ MonoBehaviour:
   missionName: Nowa misja
   rounds:
   - duration: 40
-    firstWaveDelay: 2
-    waveIntervalMin: 3
-    waveIntervalMax: 5
+    firstWaveDelay: 0
+    waveIntervalMin: 2
+    waveIntervalMax: 3
     enemiesPerWaveMin: 1
     enemiesPerWaveMax: 3
     enemiesPerWaveMinIncrementPerWave: 1
@@ -28,11 +28,17 @@ MonoBehaviour:
     damageMultiplier: 1
     enemies:
     - enemy: {fileID: 11400000, guid: 50b229933f2a6c24995a1bf90a82cd30, type: 2}
+      weight: 0.001
+    - enemy: {fileID: 11400000, guid: 66ad0c0722554b31beb660eab85910fd, type: 2}
       weight: 1
+    - enemy: {fileID: 11400000, guid: 4c506a17fdc243f9b429021166f53d98, type: 2}
+      weight: 0.001
+    - enemy: {fileID: 11400000, guid: 6d28fee0b9514f879bf94b14253f26f3, type: 2}
+      weight: 0.004
   - duration: 40
     firstWaveDelay: 2
-    waveIntervalMin: 3
-    waveIntervalMax: 5
+    waveIntervalMin: 2
+    waveIntervalMax: 3
     enemiesPerWaveMin: 3
     enemiesPerWaveMax: 5
     enemiesPerWaveMinIncrementPerWave: 1
@@ -46,10 +52,18 @@ MonoBehaviour:
       weight: 0.3
     - enemy: {fileID: 11400000, guid: 50b229933f2a6c24995a1bf90a82cd30, type: 2}
       weight: 0.7
+    - enemy: {fileID: 11400000, guid: d509ec0c4ff1495b998d8055cc33f5f4, type: 2}
+      weight: 0.3
+    - enemy: {fileID: 11400000, guid: 7948a0db0017461c96ad87aa5e06fe5e, type: 2}
+      weight: 0.15
+    - enemy: {fileID: 11400000, guid: 6d28fee0b9514f879bf94b14253f26f3, type: 2}
+      weight: 0.04
+    - enemy: {fileID: 11400000, guid: 4c506a17fdc243f9b429021166f53d98, type: 2}
+      weight: 0.2
   - duration: 40
     firstWaveDelay: 2
-    waveIntervalMin: 3
-    waveIntervalMax: 4
+    waveIntervalMin: 2
+    waveIntervalMax: 3
     enemiesPerWaveMin: 5
     enemiesPerWaveMax: 8
     enemiesPerWaveMinIncrementPerWave: 1
@@ -63,3 +77,14 @@ MonoBehaviour:
       weight: 0.5
     - enemy: {fileID: 11400000, guid: 50b229933f2a6c24995a1bf90a82cd30, type: 2}
       weight: 0.5
+    - enemy: {fileID: 11400000, guid: d509ec0c4ff1495b998d8055cc33f5f4, type: 2}
+      weight: 0.3
+    - enemy: {fileID: 11400000, guid: 7948a0db0017461c96ad87aa5e06fe5e, type: 2}
+      weight: 0.15
+    - enemy: {fileID: 11400000, guid: 66ad0c0722554b31beb660eab85910fd, type: 2}
+      weight: 0.15
+    - enemy: {fileID: 11400000, guid: 6d28fee0b9514f879bf94b14253f26f3, type: 2}
+      weight: 0.04
+    - enemy: {fileID: 11400000, guid: 4c506a17fdc243f9b429021166f53d98, type: 2}
+      weight: 0.2
+  shopPriceIncreasePerRound: 0

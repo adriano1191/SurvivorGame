@@ -39,7 +39,8 @@ public class WeaponData : ItemData
         sb.AppendLine($"Obrażenia: {baseDamage:0.#}{scaling}");
         sb.AppendLine($"Atak co {cooldown:0.##} s, zasięg {range:0.#}");
 
-        if (weaponPrefab is MeleeWeapon) sb.AppendLine($"Cios w łuku {arcAngle:0}°");
+        if (weaponPrefab is MeleeWeapon melee)
+            sb.AppendLine(melee.Style == MeleeStyle.Sweep ? $"Cios w łuku {arcAngle:0}°" : "Pchnięcie");
 
         string itemPart = base.GetDescription(); // bonusy i tekst fabularny z ItemData
         if (!string.IsNullOrEmpty(itemPart)) sb.Append(itemPart);

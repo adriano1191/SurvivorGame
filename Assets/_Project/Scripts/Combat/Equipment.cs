@@ -10,13 +10,13 @@ public class Equipment : MonoBehaviour
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private List<WeaponData> startingWeapons = new();
 
-    [Header("Pozycje broni względem bohatera")]
-    [SerializeField] private Vector2 leftHandOffset = new(-0.45f, -0.1f);
-    [SerializeField] private Vector2 rightHandOffset = new(0.45f, -0.1f);
-    [SerializeField] private Vector2 twoHandedOffset = new(0.35f, -0.1f);
-
     private readonly List<WeaponBehaviour> weapons = new();
     private StatSheet stats;
+    private Transform visual;
+    private Transform frontHand;
+    private Transform backHand;
+    private int frontWeaponOrder;
+    private int backWeaponOrder;
 
     public IReadOnlyList<WeaponBehaviour> Weapons => weapons;
     public event Action OnEquipmentChanged;
@@ -36,6 +36,26 @@ public class Equipment : MonoBehaviour
     private void Awake()
     {
         stats = GetComponent<StatSheet>();
+        FindHands();
+    }
+
+    private void FindHands()
+    {
+        visual = transform.Find("Visual");
+        if (visual == null) visual = transform;
+        frontHand = visual.Find("Hand_Front");
+        backHand = visual.Find("Hand_Back");
+        if (frontHand == null) frontHand = transform;
+        if (backHand == null) backHand = transform;
+
+        // Przednia dłoń zakrywa uchwyt, tylna broń jest schowana za swoją dłonią i ciałem.
+        if (frontHand.TryGetComponent<SpriteRenderer>(out var front))
+        {
+            frontWeaponOrder = front.sortingOrder;
+            front.sortingOrder = frontWeaponOrder + 1;
+        }
+        if (backHand.TryGetComponent<SpriteRenderer>(out var back))
+            backWeaponOrder = back.sortingOrder - 1;
     }
 
     private void Start()
@@ -86,15 +106,13 @@ public class Equipment : MonoBehaviour
         return true;
     }
 
+    // Pierwsza broń trafia do przedniej dłoni, druga do tylnej. Dwuręczna jest trzymana w przedniej.
     private void UpdatePositions()
     {
-        if (weapons.Count == 1 && weapons[0].WeaponData.handsRequired >= 2)
-        {
-            weapons[0].transform.localPosition = twoHandedOffset;
-            return;
-        }
-
         for (int i = 0; i < weapons.Count; i++)
-            weapons[i].transform.localPosition = i == 0 ? leftHandOffset : rightHandOffset;
+        {
+            Transform hand = i == 0 ? frontHand : backHand;
+            weapons[i].AttachTo(hand, visual, i == 0 ? frontWeaponOrder : backWeaponOrder);
+        }
     }
 }

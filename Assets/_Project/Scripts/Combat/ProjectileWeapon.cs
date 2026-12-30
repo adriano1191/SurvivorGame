@@ -3,6 +3,10 @@ using UnityEngine;
 public class ProjectileWeapon : WeaponBehaviour
 {
     [SerializeField] private int poolPrewarm = 20;
+    [Tooltip("Jak długo po strzale broń celuje we wroga, zanim wróci do pozycji w dłoni.")]
+    [SerializeField] private float aimDuration = 0.25f;
+
+    private float aimTimer;
 
     private ObjectPool<Projectile> pool;
     private Transform poolParent;
@@ -25,11 +29,26 @@ public class ProjectileWeapon : WeaponBehaviour
 
     protected override void Attack(Transform target)
     {
+        BeginAction();
+        aimTimer = aimDuration;
+
         Vector2 direction = (target.position - transform.position).normalized;
         if (direction == Vector2.zero) return;
 
+        transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        transform.localScale = new Vector3(1f, direction.x < 0f ? -1f : 1f, 1f);
+
         Projectile projectile = pool.Get(transform.position, Quaternion.identity);
         projectile.Launch(direction, Data.projectileSpeed, CalculateDamage(), Data.projectileLifetime, pool.Release);
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+
+        if (aimTimer <= 0f) return;
+        aimTimer -= Time.deltaTime;
+        if (aimTimer <= 0f) EndAction();
     }
 
     private void OnDestroy()

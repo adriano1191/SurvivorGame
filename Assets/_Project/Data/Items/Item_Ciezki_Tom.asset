@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item_Ciezki_Tom
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: "Ci\u0119\u017Cki Tom"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 2069bfb1283a2224499ec3c09479a94c, type: 3}
   flavorText: 
   basePrice: 18
   maxStacks: 0

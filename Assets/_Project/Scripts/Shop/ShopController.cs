@@ -33,6 +33,7 @@ public class ShopController : MonoBehaviour
 
     public IReadOnlyList<ShopOffer> Offer => offer;
     public int OfferSize => offerSize;
+    public IReadOnlyList<ItemData> ItemPool => itemPool;
     public int CurrentRerollCost => baseRerollCost + rerollCostIncrease * rerollsThisBreak;
 
     public event Action OnOfferChanged;

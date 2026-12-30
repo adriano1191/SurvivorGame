@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Przed broniami, żeby w tej samej klatce widziały już aktualny kierunek postaci.
+[DefaultExecutionOrder(-50)]
 public class CharacterFacing : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D body;

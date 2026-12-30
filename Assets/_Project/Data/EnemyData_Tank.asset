@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6bd44ee523d47747b25771fddbd5715, type: 3}
+  m_Name: EnemyData_Tank
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: "Osi\u0142ek"
+  prefab: {fileID: 7095567255725987688, guid: 8b65ed5d48ef479082450c2887a2cab0, type: 3}
+  maxHealth: 150
+  moveSpeed: 1.2
+  contactDamage: 15
+  groupSize: 1
+  attack: {fileID: 11400000, guid: 08012049fb954af5bd50d6d0d5a76a91, type: 2}
+  movement:
+    behaviours:
+    - behaviour: {fileID: 11400000, guid: f4c941e70e3a4b20ab7b059d93606ce0, type: 2}
+      weight: 1
+    - behaviour: {fileID: 11400000, guid: 367d5a8aad824c9e85bea6b7f3b4173b, type: 2}
+      weight: 0.3
+    acceleration: 3
+    turnSpeed: 90
+  goldDropChance: 1
+  goldMin: 1
+  goldMax: 1
+  xpReward: 1
+  isElite: 0
+  isBoss: 0
